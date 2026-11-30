@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { RouterLink } from 'vue-router'
 
 import AppIcon from '@/components/AppIcon.vue'
 import AuthShell from '@/components/AuthShell.vue'
@@ -8,7 +8,6 @@ import { ROLE_META, ROLE_ORDER } from '@/constants/roles'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
-const router = useRouter()
 const retrying = ref(false)
 
 const roles = ROLE_ORDER.map((role) => ({ role, ...ROLE_META[role] }))
@@ -17,12 +16,8 @@ async function retrySetupCheck() {
   if (retrying.value) return
 
   retrying.value = true
-  const required = await auth.checkSetupStatus({ force: true })
+  await auth.checkSetupStatus({ force: true })
   retrying.value = false
-
-  if (required === true) {
-    await router.replace('/setup/admin')
-  }
 }
 </script>
 
@@ -33,7 +28,11 @@ async function retrySetupCheck() {
       <p class="sub">Select your role</p>
     </div>
 
-    <div v-if="auth.setupError" class="form-banner error" role="alert">
+    <div
+      v-if="auth.setupError"
+      class="form-banner error"
+      role="alert"
+    >
       <AppIcon name="shield" :size="18" />
       <div class="form-banner-body">
         <p class="banner-text">{{ auth.setupError }}</p>
@@ -50,16 +49,7 @@ async function retrySetupCheck() {
       </div>
     </div>
 
-    <div
-      v-else-if="auth.setupRequired === null"
-      class="role-loading"
-      role="status"
-    >
-      <AppIcon name="spin" :size="24" class="sp" />
-      <span>Preparing sign in...</span>
-    </div>
-
-    <div v-else class="role-list">
+    <div class="role-list">
       <RouterLink
         v-for="role in roles"
         :key="role.role"

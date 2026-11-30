@@ -1,5 +1,5 @@
 <script setup>
-import AppIcon from '@/components/AppIcon.vue'
+import cpsuLogo from '@/assets/cpsu.png'
 </script>
 
 <template>
@@ -7,7 +7,7 @@ import AppIcon from '@/components/AppIcon.vue'
     <div class="au">
       <div class="gp">
         <div class="seal" role="img" aria-label="CPSU seal">
-          <AppIcon name="shield" :size="44" />
+          <img :src="cpsuLogo" alt="" />
         </div>
         <div class="brand">SECBASE</div>
         <div class="brand-sub">

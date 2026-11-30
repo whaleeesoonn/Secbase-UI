@@ -94,6 +94,7 @@ td{padding:13px 8px;border-bottom:1px solid #eff2f0}
 .au{width:1000px;max-width:100%;min-height:540px;display:flex;gap:30px;padding:20px;border-radius:var(--r-auth);background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.08)}
 .gp{width:420px;background:var(--green-900);border-radius:20px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;flex:none}
 .seal{width:96px;height:96px;border-radius:50%;background:#f2e600;border:6px solid var(--green-600);display:flex;align-items:center;justify-content:center;color:var(--green-900)}
+.seal img{width:100%;height:100%;border-radius:50%;object-fit:contain}
 .brand{font:600 26px monospace;letter-spacing:2px}
 .brand-sub{font:13px monospace;padding:0 40px}
 .au-form{flex:1;padding:22px 30px 0 0}

@@ -87,46 +87,54 @@ router.beforeEach(async (to) => {
     await auth.checkSetupStatus()
   }
 
-  if (auth.setupRequired === true) {
-    return to.name === 'setup-admin' ? true : { name: 'setup-admin' }
+  if (to.name === 'admin-login' && auth.setupRequired === null) {
+    await auth.checkSetupStatus({ force: true })
   }
 
-  if (auth.setupRequired === false) {
-    if (to.name === 'setup-admin') {
+  if (to.name === 'setup-admin') {
+    if (auth.setupRequired === true) {
+      return true
+    }
+
+    if (auth.setupRequired === false) {
       if (!auth.sessionChecked) {
         await auth.fetchMe()
       }
       return auth.user
         ? { name: dashboardNameForRole(auth.user.role) }
-        : { name: 'role-select' }
+        : { name: 'admin-login' }
     }
 
-    if (to.meta.requiresAuth) {
-      if (!auth.sessionChecked) {
-        await auth.fetchMe()
-      }
-      if (!auth.user) {
-        return { name: loginNameForRole(to.meta.role) }
-      }
-      if (to.meta.role && auth.user.role !== to.meta.role) {
-        return { name: dashboardNameForRole(auth.user.role) }
-      }
-      return true
-    }
+    return { name: 'role-select' }
+  }
 
-    if (to.meta.guestOnly) {
-      if (!auth.sessionChecked) {
-        await auth.fetchMe()
-      }
-      if (auth.user) {
-        return { name: dashboardNameForRole(auth.user.role) }
-      }
-    }
+  if (to.name === 'admin-login' && auth.setupRequired === true) {
+    return { name: 'setup-admin' }
+  }
 
+  if (to.meta.requiresAuth) {
+    if (!auth.sessionChecked) {
+      await auth.fetchMe()
+    }
+    if (!auth.user) {
+      return { name: loginNameForRole(to.meta.role) }
+    }
+    if (to.meta.role && auth.user.role !== to.meta.role) {
+      return { name: dashboardNameForRole(auth.user.role) }
+    }
     return true
   }
 
-  return to.name === 'role-select' ? true : { name: 'role-select' }
+  if (to.meta.guestOnly) {
+    if (!auth.sessionChecked) {
+      await auth.fetchMe()
+    }
+    if (auth.user) {
+      return { name: dashboardNameForRole(auth.user.role) }
+    }
+  }
+
+  return true
 })
 
 export default router
